@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workout Routine Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <h1>Workout Routine Tracker</h1>
+        <p>Plan your week, track what you complete, and stay consistent.</p>
+      </header>
+
+      <section class="card">
+        <h2>Add Workout</h2>
+        <form id="workout-form" class="workout-form">
+          <label>
+            Workout name
+            <input id="name" name="name" type="text" placeholder="Upper Body Strength" required />
+          </label>
+
+          <div class="split-fields">
+            <label>
+              Day
+              <select id="day" name="day" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+            </label>
+
+            <label>
+              Duration (min)
+              <input id="duration" name="duration" type="number" min="5" step="5" value="30" required />
+            </label>
+          </div>
+
+          <label>
+            Notes
+            <textarea id="notes" name="notes" rows="3" placeholder="Focus on form and controlled reps"></textarea>
+          </label>
+
+          <button type="submit">Add to Routine</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="routine-header">
+          <h2>My Routine</h2>
+          <span id="summary" aria-live="polite"></span>
+        </div>
+        <ul id="workout-list" class="workout-list"></ul>
+      </section>
+    </main>
+
+    <template id="workout-item-template">
+      <li class="workout-item">
+        <div class="workout-main">
+          <h3></h3>
+          <p class="meta"></p>
+          <p class="notes"></p>
+        </div>
+        <div class="actions">
+          <label class="done-toggle">
+            <input type="checkbox" />
+            Done
+          </label>
+          <button type="button" class="danger">Remove</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
